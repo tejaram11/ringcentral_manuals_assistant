@@ -1,0 +1,21 @@
+# Core Math & Data (Updated for NumPy 2 support)
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.7 
+pillow==11.3.0
+
+# PDF & File Handling
+pymupdf==1.26.6
+python-dotenv==1.2.1
+pyyaml==6.0.3
+
+# UI & Web (Updated to match modern stack)
+gradio==5.49.1     
+fastapi==0.121.3
+uvicorn==0.38.0
+requests==2.32.5
+
+# Database
+psycopg2==2.9.11
+redis==6.4.0
+sqlalchemy==2.0.44

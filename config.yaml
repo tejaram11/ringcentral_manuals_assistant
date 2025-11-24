@@ -1,0 +1,62 @@
+# PDF Parser Configuration
+# Hyperparameters for text extraction and chunking
+
+# Text Processing Parameters
+text_processing:
+  # Heading detection thresholds
+  heading_max_length: 100 # Maximum length for heading detection (was 120)
+  heading_word_count_min: 4 # Minimum words for heading (was 3)
+  heading_word_count_max: 10 # Maximum words for heading (was 12)
+  heading_upper_min_length: 12 # Minimum length for ALL CAPS headings (was 10)
+  heading_upper_max_length: 70 # Maximum length for ALL CAPS headings (was 80)
+  heading_section_max_words: 6 # Max words for numbered section headings
+
+  # Filtering thresholds
+  min_content_length: 5 # Minimum content length to keep blocks
+  header_footer_text_length: 50 # Max text length for header/footer detection
+
+  # Header/footer position thresholds (as percentage of page height)
+  header_threshold_pct: 0.08 # Top 8% of page height
+  footer_threshold_pct: 0.92 # Bottom 92% of page height
+
+# Image Processing Parameters
+image_processing:
+  min_image_size: 10 # Minimum width/height for image blocks (in PDF units)
+  image_chunk_distance_threshold: 200 # Max vertical distance for image-chunk association
+
+# Chunking Parameters
+chunking:
+  max_chunk_chars: 1500 # Maximum characters per chunk
+  vertical_gap_threshold: 80 # Minimum vertical gap to start new chunk
+  min_chunk_size_for_split: 100 # Minimum chunk size before allowing splits
+  short_chunk_merge_threshold: 5 # Max length for short chunk merging
+
+# Layout Analysis Parameters
+layout_analysis:
+  column_cluster_threshold: 50 # Tolerance for column clustering (50 units)
+  grouping_vertical_threshold: 150 # Vertical distance for block grouping
+
+# Block Processing Parameters
+block_processing:
+  block_text_preview_length: 200 # Max length for block text preview in chunks
+
+# Table Detection Parameters
+table_detection:
+  min_table_blocks: 3 # Minimum blocks to consider as table
+  table_content_keywords:
+    [
+      "item",
+      "specification",
+      "company",
+      "brand",
+      "qty",
+      "quantity",
+      "type",
+      "size",
+      "part",
+      "number",
+    ]
+
+# Output Parameters
+output:
+  timestamp_format: "%Y%m%d_%H%M%S" # Format for timestamp in filenames
